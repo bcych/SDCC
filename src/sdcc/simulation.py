@@ -343,6 +343,7 @@ def get_avg_vectors(ps, theta_lists, phi_lists, Ts, rot_mat, energy_landscape, d
         # Get directions associated with states
         theta_list = theta_lists[i]
         phi_list = phi_lists[i]
+        # print(theta_list.shape, phi_list.shape)
         # For SD, magnitude is V * Ms
         vecs = angle2xyz(theta_list, phi_list) * ps[i] * M * V
         vecs = np.nan_to_num(vecs, nan=0)
@@ -421,7 +422,6 @@ def grain_vectors(
     ps, theta_lists, phi_lists = thermal_treatment(
         start_t, start_p, Ts, ts, d, energy_landscape, field_strs, rot_field_dirs, eq=eq
     )
-
     # Get the average magnetization vectors at each time step
     vs = get_avg_vectors(ps, theta_lists, phi_lists, Ts, rot_mat, energy_landscape, d)
     return (vs, ps)
@@ -836,6 +836,8 @@ def hyst_treatment(
     else:
         Q = Q_matrix(params, d, field_dir=np.array([1, 0, 0]), field_str=0)
         old_p = _update_p_vector(start_p, Q, ts[0] - start_t)  # New state vector
+    if len(old_p.shape) > 1:
+        old_p = old_p[:, 0]
     # Create list of state vectors, place first one in there.
     ps = [old_p]
     # Create list of LEM state directions - put initial ones in there.
@@ -858,6 +860,8 @@ def hyst_treatment(
             Q = Q_matrix(params, d, field_dir=np.array([1, 0, 0]), field_str=0)
             new_p = _update_p_vector(ps[-1], Q, dt)
 
+        if len(new_p.shape) > 1:
+            new_p = new_p[:, 0]
         # Add state vector to list of state vectors
         ps.append(new_p)
 
@@ -931,7 +935,6 @@ def grain_hyst_vectors(
     ps, theta_lists, phi_lists = hyst_treatment(
         start_t, start_p, Bs, ts, d, energy_landscape, eq=eq
     )
-
     # Get the average magnetization vectors at each time step
     vs = get_avg_vectors(ps, theta_lists, phi_lists, Bs, rot_mat, energy_landscape, d)
     return (vs, ps)
