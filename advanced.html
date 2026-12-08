@@ -397,7 +397,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">sdcc.treatment</span><span class="w"> </span><span class="kn">import</span> <span class="n">relaxation_time</span>
 
 <span class="c1"># Read in GEL file for particle</span>
-<span class="n">thermParticle</span> <span class="o">=</span> <span class="n">load_particle</span><span class="p">(</span><span class="s1">&#39;../particles/thermal/TM00_PRO_2.50_OBL_1.00_hard.gel&#39;</span><span class="p">)</span>
+<span class="n">thermParticle</span> <span class="o">=</span> <span class="n">load_particle</span><span class="p">(</span><span class="s1">'../particles/thermal/TM00_PRO_2.50_OBL_1.00_hard.gel'</span><span class="p">)</span>
 
 <span class="c1"># Set up treatment routine</span>
 <span class="n">B_dir</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span> <span class="c1">#Field direction - along x here</span>
@@ -407,14 +407,14 @@
 <span class="c1"># Set up particle size</span>
 <span class="n">size</span> <span class="o">=</span> <span class="mi">21</span> <span class="c1">#size in nm</span>
 
-<span class="k">with</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">with</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">starting_prob</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
     <span class="n">moments</span><span class="p">,</span> <span class="n">probabilities</span> <span class="o">=</span> <span class="n">parallelized_mono_dispersion</span><span class="p">(</span><span class="n">starting_prob</span><span class="p">,</span>
                                                          <span class="n">size</span><span class="p">,</span>
                                                          <span class="n">relax_routine</span><span class="p">,</span>
                                                          <span class="n">thermParticle</span><span class="p">,</span>
                                                          <span class="n">n_dirs</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span>
-                                                         <span class="n">ctx</span> <span class="o">=</span> <span class="s2">&quot;spawn&quot;</span><span class="p">)</span>
+                                                         <span class="n">ctx</span> <span class="o">=</span> <span class="s2">"spawn"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The number of cpus can additionally be set using the <code class="docutils literal notranslate"><span class="pre">cpu_count</span></code> argument. By default, the parallelized functions run using the maximum number of available jobs. Setting <code class="docutils literal notranslate"><span class="pre">cpu_count</span></code> can be useful when, for example, setting up jobs on a slurm HPC queue system. Set the <code class="docutils literal notranslate"><span class="pre">--cpus-per-task</span></code> flag to an integer value in your slurm job, then set <code class="docutils literal notranslate"><span class="pre">cpu_count</span> <span class="pre">=</span> <span class="pre">int(os.environ[&quot;SLURM_CPUS_PER_TASK&quot;])</span></code>.</p>
